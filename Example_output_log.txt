@@ -1,0 +1,150 @@
+
+════════════════════════════════════════════════════════════════════════════
+  ADAPTIVE RAG EVALUATION ENGINE — IT Helpdesk
+════════════════════════════════════════════════════════════════════════════
+01:35:51 | INFO     | Step 1/4 — Running ingestion pipeline …
+01:35:51 | INFO     | HTTP Request: GET http://localhost:6333/collections "HTTP/1.1 200 OK"
+01:35:51 | INFO     | HTTP Request: GET http://localhost:6333 "HTTP/1.1 200 OK"
+01:35:51 | INFO     | HTTP Request: GET http://localhost:6333/collections/it_helpdesk "HTTP/1.1 200 OK"
+01:35:51 | INFO     | Collection 'it_helpdesk' exists with 754 point(s).
+01:35:51 | INFO     | Skipping ingestion – collection 'it_helpdesk' already populated.  Pass force=True to re-ingest.
+01:35:51 | INFO     | Step 2/4 — Initialising vector store views …
+01:35:51 | INFO     | HTTP Request: GET http://localhost:6333 "HTTP/1.1 200 OK"
+01:35:52 | INFO     | HTTP Request: GET http://localhost:6333/collections/it_helpdesk "HTTP/1.1 200 OK"
+01:35:52 | INFO     | HTTP Request: GET http://localhost:6333/collections/it_helpdesk "HTTP/1.1 200 OK"
+01:35:52 | INFO     | HTTP Request: GET http://localhost:6333/collections/it_helpdesk "HTTP/1.1 200 OK"
+01:35:52 | INFO     | HTTP Request: GET http://localhost:6333/collections/it_helpdesk "HTTP/1.1 200 OK"
+01:35:52 | INFO     | Vector store views opened for collection 'it_helpdesk' (dense / sparse / hybrid).
+01:35:52 | INFO     | Step 3/4 — Initialising LLM and compiling LangGraph pipeline …
+01:35:52 | INFO     | Adaptive RAG graph compiled successfully.
+01:35:52 | INFO     | Step 4/4 — Running 3 test queries …
+
+01:35:52 | INFO     |   [1/3] 'Explain the company policy on resetting passwords.'
+01:35:52 | INFO     | [Router] Classifying question: 'Explain the company policy on resetting passwords.'
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+        - Avoid using `tokenizers` before the fork if possible
+        - Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+        - Avoid using `tokenizers` before the fork if possible
+        - Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+01:35:58 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+01:35:58 | INFO     | [Router] → category=Simple | reason=The question seeks a general explanation of a company policy, which is a broad conceptual inquiry.
+01:35:58 | INFO     | [Retrieval] category=Simple | question='Explain the company policy on resetting passwords.'
+01:35:58 | INFO     | HTTP Request: POST http://localhost:6333/collections/it_helpdesk/points/query "HTTP/1.1 200 OK"
+01:35:58 | INFO     | [Retrieval] Retrieved 5 document(s).
+01:36:01 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+01:36:01 | INFO     | [Generator] Generated answer (756 chars).
+01:36:02 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+01:36:02 | INFO     | [Evaluator] faithfulness_score=1.00 | reason=Every claim in the answer is directly supported by the context documents. The steps for resetting the password are accurately detailed from Doc 4, and the requirements for password complexity and the 90-day change policy are correctly referenced from Doc 3.
+01:36:02 | INFO     | [Router/Eval] score=1.00 ≥ 0.7 → END (answer accepted).
+
+════════════════════════════════════════════════════════════════════════════
+  Query 1 of 3
+════════════════════════════════════════════════════════════════════════════
+
+  ORIGINAL QUESTION     : Explain the company policy on resetting passwords.
+  ROUTER CATEGORY       : Simple
+  DOCS RETRIEVED        : 5
+  FAITHFULNESS SCORE    : 1.00  ✓ accepted
+  SELF-CORRECTION RETRIES: 0
+
+  ──────────────────────────────────────────────────────────────────────────
+  FINAL ANSWER
+  ──────────────────────────────────────────────────────────────────────────
+    The company policy on resetting passwords includes the following steps:
+    1. Contact the company's vendor/partner administrator or the IT helpdesk
+    (x5555 or helpdesk@company.com) to request a password reset. 2. Provide
+    your username and a brief description of your issue. 3. The IT helpdesk
+    will verify your identity and reset your password. 4. You will receive
+    an email with a temporary password. You must log in using this temporary
+    password and change it immediately to a password of your choice (Doc 4).
+    Additionally, passwords must be changed every 90 days and must meet the
+    company's password policy requirements, which include being at least 12
+    characters long and containing uppercase and lowercase letters, numbers,
+    and special characters (Doc 3).
+
+────────────────────────────────────────────────────────────────────────────
+
+01:36:02 | INFO     |   [2/3] 'VPN connection failing with Cisco AnyConnect Error 442.'
+01:36:02 | INFO     | [Router] Classifying question: 'VPN connection failing with Cisco AnyConnect Error 442.'
+01:36:04 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+01:36:04 | INFO     | [Router] → category=Technical | reason=The question specifies a precise error code related to a specific software, indicating a need for exact keyword matching to address the issue.
+01:36:04 | INFO     | [Retrieval] category=Technical | question='VPN connection failing with Cisco AnyConnect Error 442.'
+01:36:04 | INFO     | HTTP Request: POST http://localhost:6333/collections/it_helpdesk/points/query "HTTP/1.1 200 OK"
+01:36:04 | INFO     | [Retrieval] Retrieved 5 document(s).
+01:36:06 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+01:36:06 | INFO     | [Generator] Generated answer (216 chars).
+01:36:08 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+01:36:08 | INFO     | [Evaluator] faithfulness_score=1.00 | reason=The answer accurately states that the context documents do not contain information about Cisco AnyConnect Error 442 or troubleshooting steps for VPN connection failures. This claim is directly supported by the context, which focuses solely on installation and connection steps without mentioning errors or troubleshooting.
+01:36:08 | INFO     | [Router/Eval] score=1.00 ≥ 0.7 → END (answer accepted).
+
+════════════════════════════════════════════════════════════════════════════
+  Query 2 of 3
+════════════════════════════════════════════════════════════════════════════
+
+  ORIGINAL QUESTION     : VPN connection failing with Cisco AnyConnect Error 442.
+  ROUTER CATEGORY       : Technical
+  DOCS RETRIEVED        : 5
+  FAITHFULNESS SCORE    : 1.00  ✓ accepted
+  SELF-CORRECTION RETRIES: 0
+
+  ──────────────────────────────────────────────────────────────────────────
+  FINAL ANSWER
+  ──────────────────────────────────────────────────────────────────────────
+    The provided context documents do not contain any information regarding
+    Cisco AnyConnect Error 442 or troubleshooting steps for VPN connection
+    failures. Therefore, I cannot provide a specific answer to your
+    question.
+
+────────────────────────────────────────────────────────────────────────────
+
+01:36:08 | INFO     |   [3/3] 'I can't log in.'
+01:36:08 | INFO     | [Router] Classifying question: 'I can't log in.'
+01:36:09 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+01:36:09 | INFO     | [Router] → category=Ambiguous | reason=The question lacks specific details about the login issue, making it unclear whether the user is facing a technical problem, forgotten credentials, or another issue.
+01:36:09 | INFO     | [Retrieval] category=Ambiguous | question='I can't log in.'
+01:36:11 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+01:36:11 | INFO     | [Retrieval/Multi-query] Variants: ["What should I do if I'm unable to log into my account?", 'Are there any common reasons why I might be having trouble logging in?', 'Can you help me troubleshoot my login issues?']
+01:36:11 | INFO     | HTTP Request: POST http://localhost:6333/collections/it_helpdesk/points/query "HTTP/1.1 200 OK"
+01:36:11 | INFO     | HTTP Request: POST http://localhost:6333/collections/it_helpdesk/points/query "HTTP/1.1 200 OK"
+01:36:11 | INFO     | HTTP Request: POST http://localhost:6333/collections/it_helpdesk/points/query "HTTP/1.1 200 OK"
+01:36:11 | INFO     | [Retrieval] Retrieved 12 document(s).
+01:36:13 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+01:36:13 | INFO     | [Generator] Generated answer (362 chars).
+01:36:16 | INFO     | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+01:36:16 | INFO     | [Evaluator] faithfulness_score=0.80 | reason=The answer correctly references checking the email address and password validity, which is supported by Doc 2. It also mentions contacting the IT Helpdesk for assistance, which is supported by multiple documents (Doc 5, Doc 6, Doc 7). However, the phrase 'provide more context about the system you are trying to log into' introduces a suggestion that is not explicitly supported by the context documents, which is a minor unsupported detail.
+01:36:16 | INFO     | [Router/Eval] score=0.80 ≥ 0.7 → END (answer accepted).
+
+════════════════════════════════════════════════════════════════════════════
+  Query 3 of 3
+════════════════════════════════════════════════════════════════════════════
+
+  ORIGINAL QUESTION     : I can't log in.
+  ROUTER CATEGORY       : Ambiguous
+  DOCS RETRIEVED        : 12
+  FAITHFULNESS SCORE    : 0.80  ✓ accepted
+  SELF-CORRECTION RETRIES: 0
+
+  ──────────────────────────────────────────────────────────────────────────
+  FINAL ANSWER
+  ──────────────────────────────────────────────────────────────────────────
+    If you are unable to log in, please check the following:  1. Ensure that
+    your email address is correct and that your password is valid (Doc 2).
+    2. If you continue to have issues, contact the IT Helpdesk for
+    assistance (Doc 5, Doc 6, Doc 7).   If you provide more context about
+    the system you are trying to log into, I may be able to offer more
+    specific guidance.
+
+────────────────────────────────────────────────────────────────────────────
+
+════════════════════════════════════════════════════════════════════════════
+  ROUTING SUMMARY
+════════════════════════════════════════════════════════════════════════════
+  #    Category      Score  Retries  Question
+  ──── ──────────── ──────  ───────  ──────────────────────────────────────
+  1    Simple         1.00        0  Explain the company policy on resetting passwords.
+  2    Technical      1.00        0  VPN connection failing with Cisco AnyConnect Error
+  3    Ambiguous      0.80        0  I can't log in.
+════════════════════════════════════════════════════════════════════════════

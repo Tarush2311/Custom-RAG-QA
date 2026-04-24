@@ -1,0 +1,23 @@
+# Core LangChain ecosystem
+langchain>=0.3.0
+langchain-core>=0.3.0
+langchain-openai>=0.2.0
+langchain-qdrant>=0.2.0
+langchain-text-splitters>=0.3.0
+langchain-community>=0.3.0
+langgraph>=0.2.0
+
+# Qdrant vector database client
+qdrant-client>=1.9.0
+
+# FastEmbed for sparse (SPLADE / BM25) embeddings
+fastembed>=0.3.6
+
+# Pydantic v2 for structured outputs and data models
+pydantic>=2.7.0
+
+# Environment variable management
+python-dotenv>=1.0.0
+
+# Web UI
+streamlit>=1.35.0
